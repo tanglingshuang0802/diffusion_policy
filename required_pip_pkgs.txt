@@ -1,0 +1,10 @@
+ray[default,tune]==2.2.0
+free-mujoco-py==2.1.6
+pygame==2.1.2
+pybullet-svl==3.1.6.4
+robosuite==0.1.0  # 注：版本不影响，只要装了即可
+robomimic==0.2.0
+pytorchvideo==0.1.5
+imagecodecs==2022.9.26
+r3m==0.1.0  # 注：版本不影响，只要装了即可
+dm-control==1.0.9

@@ -131,8 +131,18 @@ def main(config_name, config_dir, seeds, monitor_key, ray_address,
         'pip': ['dm-control==1.0.9']
     }
     ray.init(
-        address=ray_address, 
-        runtime_env=runtime_env
+        address=ray_address,
+        runtime_env={
+            'working_dir': root_dir,
+            'excludes': ['.git'],
+            #'pip': ['dm-control==1.0.9'],
+            # 新增：传递必要的 MuJoCo 环境变量
+            'env_vars': {
+                'MUJOCO_PATH': os.getenv('MUJOCO_PATH'),
+                'MUJOCO_PLUGIN_PATH': os.getenv('MUJOCO_PLUGIN_PATH'),
+                'LD_LIBRARY_PATH': os.getenv('LD_LIBRARY_PATH')
+            }
+        }
     )
     
     # create resources for train
