@@ -1,13 +1,13 @@
 ## Diffusion Policy复现
 ### 本项目已实现软件方面的复现
 请通过conda 复刻环境：
-```console
+```bash
 $ conda env create -f environment.yml
 $ conda activate robodiff
 ```
 ### 一键查看结果：
 运行以下命令即可查看测试指标（Push-T任务）：
-```console
+```bash
 $ python eval.py --checkpoint data/0550-test_mean_score=0.969.ckpt
 ```
 ### 复现说明
